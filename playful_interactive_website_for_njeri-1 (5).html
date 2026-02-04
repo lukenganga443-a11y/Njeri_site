@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Njeri 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 380px;
+      position: relative;
+    }
+
+    h1 { color: #ff4d6d; }
+    p { font-size: 18px; }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px;
+      transition: 0.3s;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    .game-box {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 15px;
+      background: #fff0f3;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey Njeri 💕</h1>
+    <p>This page exists to make you happy 😊</p>
+
+    <button onclick="playMusic()">▶ Play Happy</button>
+    <button onclick="sweet()">Tap Me 😌</button>
+
+    <div class="game-box" id="game">
+      <p><strong>Mini Game 🎮</strong></p>
+      <p>Reach 25 clicks before time runs out ⏳</p>
+      <p>Score: <span id="score">0</span></p>
+      <p>Time left: <span id="time">10</span>s</p>
+      <button onclick="addScore()">CATCH ME 💖</button>
+    </div>
+  </div>
+
+  <!-- PLACE Happy - Pharrell Williams mp3 in SAME folder and name it happy.mp3 -->
+  <audio id="music" src="happy.mp3"></audio>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10;
+    let timerStarted = false;
+
+    function sweet() {
+      alert("Njeri, you’re effortlessly adorable 😍✨");
+    }
+
+    function playMusic() {
+      document.getElementById('music').play();
+    }
+
+    function addScore() {
+      if (!timerStarted) startTimer();
+      score++;
+      document.getElementById('score').innerText = score;
+      if (score >= 25) winGame();
+    }
+
+    function startTimer() {
+      timerStarted = true;
+      const timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('time').innerText = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          if (score < 25) alert("Almost 😜 Try again!");
+        }
+      }, 1000);
+    }
+
+    function winGame() {
+      document.getElementById('card').innerHTML = `
+        <h1>💖 YOU WIN 💖</h1>
+        <p style="font-size:22px">I ❤️ u</p>
+        <p>Certified smile unlocked 😌✨</p>
+      `;
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+
+</body>
+</html>
